@@ -11,15 +11,20 @@
 <link rel="stylesheet" href="/app/libs/maplibre-gl/maplibre-gl.css">
 <link rel="stylesheet" href="suivi.css">
 </head>
-<body>
+<body class="wait">
 <div id="map"></div>
-<div id="card" class="card">
-  <div class="top"><i id="dot"></i><b id="who">Suivi en direct</b></div>
-  <div id="main" class="main">Connexion…</div>
-  <div id="sub" class="sub"></div>
-  <div id="eta" class="eta" hidden></div>
+<div id="empty"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s7-5.5 7-11a7 7 0 0 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><h2 id="eh">En attente</h2><p id="ep">La carte s’affichera dès que la balade démarre. Tu peux laisser cette page ouverte.</p><div class="dots"><i></i><i></i><i></i></div></div>
+<div id="top"><div class="brand">RIDE<em>NCT</em></div><div id="chip" class="chip"><i></i><span id="chipt">En attente</span></div></div>
+<button id="fab" type="button" aria-label="Recentrer sur le motard"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+<div id="sheet">
+  <div class="grab"></div>
+  <div class="who"><div class="av" id="av">?</div><div><b id="name">Le motard</b><small id="upd"></small></div></div>
+  <div id="etaRow" class="eta" hidden><div class="box or"><small>Arrivée prévue</small><b id="etaAt">--h--</b></div><div class="box"><small>Dans</small><b><span id="etaIn">--</span><span class="u">min</span></b></div></div>
+  <div id="dest" class="dest" hidden><svg viewBox="0 0 24 24"><path d="M12 21s7-5.5 7-11a7 7 0 0 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="destT"></span></div>
+  <div id="bar" class="bar" hidden><i id="barI"></i></div>
+  <div id="note" class="note" hidden><svg id="noteI" viewBox="0 0 24 24"></svg><span id="noteT"></span></div>
+  <div class="ft">Lien privé · la position est chiffrée</div>
 </div>
-<div id="brand">RIDE<em>NCT</em></div>
 <script src="/app/libs/maplibre-gl/maplibre-gl.js"></script>
 <script src="/app/p2p/mqtt.js"></script>
 <script src="suivi.js"></script>
