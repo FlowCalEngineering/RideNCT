@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; worker-src blob:; child-src blob:; connect-src 'self' blob: https://tiles.openfreemap.org wss://m12e6219.ala.eu-central-1.emqxsl.com:8084 wss://broker.emqx.io:8084">
+<meta name="theme-color" content="#0b0b0d">
+<title>Suivi en direct · RideNCT</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/app/libs/maplibre-gl/maplibre-gl.css">
+<link rel="stylesheet" href="suivi.css">
+</head>
+<body>
+<div id="map"></div>
+<div id="card" class="card">
+  <div class="top"><i id="dot"></i><b id="who">Suivi en direct</b></div>
+  <div id="main" class="main">Connexion…</div>
+  <div id="sub" class="sub"></div>
+  <div id="eta" class="eta" hidden></div>
+</div>
+<div id="brand">RIDE<em>NCT</em></div>
+<script src="/app/libs/maplibre-gl/maplibre-gl.js"></script>
+<script src="/app/p2p/mqtt.js"></script>
+<script src="suivi.js"></script>
+</body>
+</html>
