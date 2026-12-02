@@ -8,11 +8,11 @@
   var $ = function (i) { return document.getElementById(i); };
   var ARROW = '<svg viewBox="0 0 24 24"><path d="M3 11l19-9-9 19-2-8z"/></svg>';
   var ICON = { warn: '<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>', ok: '<path d="M5 12l5 5 9-10"/>', nav: '<path d="M3 11l19-9-9 19-2-8z"/>' };
-  var state = { last: null, ended: false, trail: [], key: null, follow: true, eta0: null };
+  var state = { al: '', alAt: 0, okUntil: 0, last: null, ended: false, trail: [], key: null, follow: true, eta0: null };
   var map = null, marker = null, mkArrow = null, mkLab = null, flag = null, mapReady = false, fitted = false;
 
   function unb64u(s) { s = String(s).replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; var b = atob(s), o = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) o[i] = b.charCodeAt(i); return o; }
-  function mode(m) { document.body.className = m; }
+  function mode(m) { var c = document.body.classList; ['wait','live','lost','ended'].forEach(function (x) { c.remove(x); }); c.add(m); }
   function empty(h, p, dots) { mode('wait'); $('eh').textContent = h; $('ep').textContent = p; document.querySelector('.dots').style.display = dots ? '' : 'none'; $('chipt').textContent = h.length > 14 ? 'En attente' : h; }
   function invalid() { empty('Lien invalide', 'Demande un nouveau lien à la personne qui te l’a envoyé.', false); $('chipt').textContent = 'Invalide'; }
 
@@ -81,6 +81,27 @@
     if (!p) { if (!/invalide/i.test($('eh').textContent)) { empty('En attente', 'La carte s’affichera dès que la balade démarre. Tu peux laisser cette page ouverte.', true); } return; }
     var nm = riderName();
     $('name').textContent = nm || 'Le motard'; $('av').textContent = (nm || '🏍')[0].toUpperCase();
+    var al = state.ended ? '' : (p.al || '');
+    if (al) { state.al = al; state.alAt = p.at || p.ts; state.okUntil = 0; }
+    else if (state.al) { state.okUntil = Date.now() + 60000; state.alWas = state.alAt; state.al = ''; }
+    var okOn = !al && !state.ended && Date.now() < state.okUntil;
+    var banner = al || (okOn ? 'ok' : '');
+    var ab = $('alr'); ab.hidden = !banner; ab.className = banner;
+    $('btns').hidden = al !== 'sos';
+    var nn = nm || 'Le motard';
+    if (banner === 'pre') { $('alrH').textContent = 'Chute détectée'; $('alrP').textContent = nn + ' a été prévenu et peut répondre. Si ça va, cette alerte disparaît toute seule.'; $('alrI').innerHTML = ICON.warn; }
+    else if (banner === 'sos') { $('alrH').textContent = 'Possible accident'; $('alrP').textContent = nn + ' n’a pas répondu à l’alerte. Essaie de le joindre. Sans réponse, appelle les secours.'; $('alrI').innerHTML = ICON.warn; }
+    else if (banner === 'ok') { $('alrH').textContent = 'Tout va bien'; $('alrP').textContent = nn + ' a annulé l’alerte de ' + hhmm(state.alWas) + '. La balade continue.'; $('alrI').innerHTML = ICON.ok; }
+    document.body.classList.toggle('alert', !!al);
+    document.body.classList.toggle('apre', al === 'pre');
+    if (marker) marker.getElement().classList.toggle('red', !!al);
+    if (al === 'sos') {
+      var ios = /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent) && 'ontouchend' in document;
+      $('mapBtn').href = ios ? 'https://maps.apple.com/?ll=' + p.la + ',' + p.lo + '&q=' + encodeURIComponent(nn) : 'geo:' + p.la + ',' + p.lo + '?q=' + p.la + ',' + p.lo;
+      $('mapBtnT').textContent = ios ? 'Ouvrir sa position dans Plans' : 'Ouvrir sa position';
+      $('coords').textContent = 'Donne aux secours sa position exacte : ' + p.la.toFixed(4) + ', ' + p.lo.toFixed(4) + '. Elle continue de se mettre à jour.';
+      $('upd').textContent = 'Alerte à ' + hhmm(state.alAt) + ' · position il y a ' + ago(p.ts);
+    }
     var stale = !state.ended && Date.now() - p.ts > 90000;
     var m = state.ended ? 'ended' : stale ? 'lost' : 'live';
     mode(m);
@@ -94,8 +115,10 @@
       $('upd').textContent = 'Dernière position il y a ' + ago(p.ts);
       note('warn', 'Peut-être un tunnel ou une zone sans réseau. La position reviendra toute seule.');
     } else {
-      $('upd').textContent = 'Mis à jour il y a ' + ago(p.ts);
-      if (hasEta) {
+      if (al !== 'sos') $('upd').textContent = 'Mis à jour il y a ' + ago(p.ts);
+      if (al === 'pre') { $('etaRow').hidden = $('bar').hidden = $('dest').hidden = true; note('warn', 'En attente de sa réponse…'); }
+      else if (al === 'sos') { $('etaRow').hidden = $('bar').hidden = $('dest').hidden = true; note(null, ''); }
+      else if (hasEta) {
         if (!state.eta0) state.eta0 = { at: Date.now(), total: Math.max(60000, p.eta - Date.now()) };
         var left = Math.max(0, p.eta - Date.now());
         $('etaAt').textContent = hhmm(p.eta); $('etaIn').textContent = Math.max(1, Math.round(left / 60000));
