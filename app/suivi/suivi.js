@@ -164,8 +164,9 @@ const ModuleSuivi = {
             try { navigator.clipboard.writeText(link); AppDialog.toast('Lien copié'); } catch (e) { }
             return 'copy';
         }
-        const sep = ios ? '&' : '?';
-        window.location.href = 'sms:' + tels.join(ios ? ',' : ';') + sep + 'body=' + encodeURIComponent(body);
+        // plusieurs destinataires = un seul message de groupe : iOS veut « sms:/open?addresses=a,b&body= », Android « sms:a,b?body= »
+        const to = tels.join(',');
+        window.location.href = ios ? 'sms:/open?addresses=' + encodeURIComponent(to) + '&body=' + encodeURIComponent(body) : 'sms:' + to + '?body=' + encodeURIComponent(body);
         return 'sms';
     },
 

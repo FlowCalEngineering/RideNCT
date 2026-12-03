@@ -1,7 +1,7 @@
 {
-"v": "23.102",
-"n": 102,
-"notes": "Suivi en direct : partage de la balade par lien (Messages), alertes chute/SOS visibles par les proches",
+"v": "23.103",
+"n": 103,
+"notes": "Suivi en direct : un seul message de groupe quand plusieurs proches sont cochés",
 "files": [
 "./",
 "accueil/accueil.css",
