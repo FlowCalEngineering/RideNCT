@@ -181,7 +181,7 @@
   if (cfg.launched || (!cfg.androidUrl && !cfg.iosUrl)) document.querySelectorAll(".plan-alt").forEach(function (n) { n.hidden = true; });
   // Avant la sortie : pas d'abonnement ni de création de compte
   if (!cfg.payOpen) document.querySelectorAll("[data-pay]").forEach(function (n) {
-    var p = document.createElement("p"); p.className = "plan-soon"; p.textContent = cfg.launched ? "L'abonnement sera bientôt disponible. La version gratuite est disponible dès maintenant." : "L'abonnement ouvrira avec la sortie de l'application.";
+    var p = document.createElement("p"); p.className = "plan-soon"; p.textContent = cfg.launched ? "L'abonnement n'est pas encore ouvert. La version gratuite est disponible dès maintenant." : "L'abonnement ouvrira avec la sortie de l'application.";
     n.parentNode.replaceChild(p, n);
   });
   if (!cfg.signupOpen) document.querySelectorAll("[data-signup]").forEach(function (n) { n.remove(); });
