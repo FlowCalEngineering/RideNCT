@@ -111,7 +111,6 @@ const ModuleSuivi = {
         s.alKey = '';
         s.watch = setInterval(() => { const a = this.alertInfo(), k = a ? a.al : ''; if (k !== s.alKey) { s.alKey = k; this.tick(true); } }, 1000);
         s.stop = setTimeout(() => this.end(), this.MAX_MS);
-        this.paintPill();
         return s;
     },
     async tick(force) {
@@ -133,7 +132,6 @@ const ModuleSuivi = {
         const s = this.cur; if (!s) return;
         this.cur = null; clearInterval(s.timer); clearInterval(s.watch); clearTimeout(s.stop);
         try { localStorage.removeItem(this.LS_ACTIVE); } catch (e) { }
-        this.paintPill();
         this.cur = s; // seal() a besoin de la clé
         try {
             if (s.client && s.client.connected) {
@@ -204,18 +202,6 @@ const ModuleSuivi = {
         try { s = await this.begin(r.tels); } catch (e) { console.warn('Suivi :', e); }
         cb(moto);                                  // la balade démarre d'abord
         if (s) { try { this.openMessages(s.link, s.tels); } catch (e) { } }
-    },
-
-    /* ---------- pastille « suivi actif » ---------- */
-    paintPill() {
-        let p = document.getElementById('sv-pill');
-        if (!this.cur) { if (p) p.remove(); return; }
-        if (!p) {
-            p = document.createElement('button'); p.type = 'button'; p.id = 'sv-pill';
-            p.innerHTML = '<i></i><span>Suivi en direct actif · Renvoyer</span>';
-            p.addEventListener('click', () => { if (this.cur) this.openMessages(this.cur.link, this.cur.tels); });
-            document.body.appendChild(p);
-        }
     },
 
     /* ---------- Réglages ---------- */

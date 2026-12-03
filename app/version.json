@@ -1,7 +1,7 @@
 {
-"v": "23.103",
-"n": 103,
-"notes": "Suivi en direct : un seul message de groupe quand plusieurs proches sont cochés",
+"v": "23.104",
+"n": 104,
+"notes": "Suivi en direct : bandeau « suivi actif » retiré",
 "files": [
 "./",
 "accueil/accueil.css",

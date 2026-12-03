@@ -15,6 +15,3 @@
 .sv-sw-row .sv-tx b{font-style:normal;text-transform:none;font-size:.95rem}
 .sv-sw{flex:none;display:block;width:54px;height:28px;background:linear-gradient(#9a9aa0,#9a9aa0) 4px 4px/20px 20px no-repeat,#4a4a4e;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))}
 .sv-sw.on{background:linear-gradient(#fff,#fff) 30px 4px/20px 20px no-repeat,var(--accent-color)}
-#sv-pill{position:fixed;z-index:9000;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 8px);display:flex;align-items:center;gap:8px;padding:8px 14px;border:0;background:#1c1c1e;color:#fff;font:italic 900 .7rem system-ui;text-transform:uppercase;letter-spacing:.5px;cursor:pointer;white-space:nowrap;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));box-shadow:0 0 0 1px var(--accent-color) inset}
-#sv-pill i{width:8px;height:8px;border-radius:50%;background:#30d158;animation:svp 1.4s infinite}
-@keyframes svp{50%{opacity:.25}}
