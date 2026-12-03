@@ -1,7 +1,7 @@
 {
-"v": "23.105",
-"n": 105,
-"notes": "Bouchons, travaux et incidents routiers sur la carte (Bison Futé, Nantes, Rennes)",
+"v": "23.106",
+"n": 106,
+"notes": "Bouchons : habillage de la ligne trafic, des pastilles et de la liste",
 "files": [
 "./",
 "accueil/accueil.css",
