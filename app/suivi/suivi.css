@@ -1,0 +1,20 @@
+/* Suivi en direct */
+#sv-pop{z-index:100000}
+.sv-card .sv-list{display:flex;flex-direction:column;gap:8px;margin:4px 0 14px;max-height:34vh;overflow:auto}
+.sv-ct,.sv-row{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;background:rgba(128,128,128,.14);border:0;color:var(--text-main);text-align:left;font:inherit;cursor:pointer;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))}
+.sv-row{cursor:default;margin-bottom:8px}
+.sv-av{flex:none;width:38px;height:38px;display:flex;align-items:center;justify-content:center;background:rgba(255,106,26,.2);color:#ff8a3d;font-weight:900;font-style:italic;clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,7px 100%,0 calc(100% - 7px))}
+.sv-tx{flex:1;min-width:0}.sv-tx b{display:block;font-style:italic;text-transform:uppercase;font-size:.9rem}.sv-tx small{display:block;color:var(--text-muted);font-weight:600;font-size:.75rem;margin-top:2px}
+.sv-ck{flex:none;width:24px;height:24px;border:2px solid #8a8a90;position:relative}
+.sv-ct.on .sv-ck{background:var(--accent-color);border-color:var(--accent-color)}
+.sv-ct.on .sv-ck::after{content:'';position:absolute;left:6px;top:1px;width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.sv-x{flex:none;width:36px;height:36px;border:0;background:transparent;color:var(--text-muted);font-size:1.1rem;cursor:pointer}
+.sv-empty{color:var(--text-muted);font-size:.8rem;font-weight:600;padding:4px 0 10px}
+.sv-add{width:100%;margin-top:4px}
+.sv-sw-row{display:flex;align-items:center;gap:14px;padding:6px 0;cursor:pointer;background:none;border:0;width:100%;color:var(--text-main);text-align:left;font:inherit}
+.sv-sw-row .sv-tx b{font-style:normal;text-transform:none;font-size:.95rem}
+.sv-sw{flex:none;display:block;width:54px;height:28px;background:linear-gradient(#9a9aa0,#9a9aa0) 4px 4px/20px 20px no-repeat,#4a4a4e;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))}
+.sv-sw.on{background:linear-gradient(#fff,#fff) 30px 4px/20px 20px no-repeat,var(--accent-color)}
+#sv-pill{position:fixed;z-index:9000;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 8px);display:flex;align-items:center;gap:8px;padding:8px 14px;border:0;background:#1c1c1e;color:#fff;font:italic 900 .7rem system-ui;text-transform:uppercase;letter-spacing:.5px;cursor:pointer;white-space:nowrap;clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px));box-shadow:0 0 0 1px var(--accent-color) inset}
+#sv-pill i{width:8px;height:8px;border-radius:50%;background:#30d158;animation:svp 1.4s infinite}
+@keyframes svp{50%{opacity:.25}}

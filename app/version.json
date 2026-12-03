@@ -1,7 +1,7 @@
 {
-"v": "23.101",
-"n": 101,
-"notes": "Commandes vocales supprimées (écoute du micro, mot d'activation, réglages)",
+"v": "23.102",
+"n": 102,
+"notes": "Suivi en direct : partage de la balade par lien (Messages), alertes chute/SOS visibles par les proches",
 "files": [
 "./",
 "accueil/accueil.css",
@@ -176,6 +176,8 @@
 "securite/badges.js",
 "securite/securite.css",
 "securite/securite.html",
-"securite/securite.js"
+"securite/securite.js",
+"suivi/suivi.css",
+"suivi/suivi.js"
 ]
 }
