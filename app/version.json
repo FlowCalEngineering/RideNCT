@@ -1,7 +1,7 @@
 {
-"v": "23.106",
-"n": 106,
-"notes": "Bouchons : habillage de la ligne trafic, des pastilles et de la liste",
+"v": "23.107",
+"n": 107,
+"notes": "Réglages : bouton « Mises à jour » (recherche et installation depuis l'app)",
 "files": [
 "./",
 "accueil/accueil.css",
@@ -120,7 +120,7 @@
 "intercom/rencontre/rencontre.js",
 "libs/maplibre-gl/maplibre-gl.css",
 "libs/maplibre-gl/maplibre-gl.js",
-"manifest.webmanifest",
+"maj/maj.css", "maj/maj.js", "manifest.webmanifest",
 "meteo/meteo-carte.js",
 "meteo/meteo.html",
 "meteo/meteo.js",
