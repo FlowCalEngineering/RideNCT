@@ -293,7 +293,7 @@
   document.querySelectorAll("[data-wl]").forEach(function (f) {
     if (!f.previousElementSibling || !f.previousElementSibling.classList.contains("live")) {
       var lv = document.createElement("span"); lv.className = "live";
-      lv.innerHTML = "<i></i>" + (cfg.androidUrl ? "Android · disponible" : "Android · bientôt");
+      lv.innerHTML = "<i></i>" + (cfg.androidUrl ? "iPhone et Android · disponible" : "iPhone et Android · bientôt");
       f.parentNode.insertBefore(lv, f);
     }
     if (!SB || !KEY) { f.hidden = true; return; }
@@ -364,10 +364,10 @@
       var ini = esc((t.nom || "?").charAt(0).toUpperCase());
       return '<figure class="avis-card"><blockquote>« ' + esc(t.texte) + ' »</blockquote><figcaption><span class="avis-av">' + ini + "</span><span><b>" + esc(t.nom) + "</b>" + (t.moto ? "<small>" + esc(t.moto) + "</small>" : "") + "</span></figcaption></figure>";
     }).join("");
-    var join = '<div class="avis-card avis-join"><h3>Toi aussi, teste l\'app en avant-première</h3><p>Dis-nous quelle moto tu conduis et comment tu roules : on te recontacte pour les prochains essais.</p><a class="btn btn-primary" href="contact.html?sujet=testeur">Devenir testeur <span class="arr" aria-hidden="true">→</span></a></div>';
+    var join = '<div class="avis-card avis-join"><h3>Toi aussi, aide-nous à améliorer l\'app</h3><p>Dis-nous quelle moto tu conduis et comment tu roules : on te recontacte pour tes retours et les prochaines nouveautés.</p><a class="btn btn-primary" href="contact.html?sujet=testeur">Donner mon avis <span class="arr" aria-hidden="true">→</span></a></div>';
     avis.innerHTML = '<div class="wrap">' + (sample ? '<p class="avis-badge">Aperçu : textes d\'exemple, invisibles pour les visiteurs.</p>' : "") +
-      '<div class="section-head center"><h2>' + (tem.length ? "Ils testent l'app en avant-première" : "Deviens testeur de la première heure") + "</h2><p>" +
-      (tem.length ? "Les retours de motards qui ont déjà essayé RideNCT sur la route." : "On cherche des motards pour essayer RideNCT avant tout le monde et nous dire ce qui manque.") + '</p></div><div class="avis-grid' + (tem.length ? "" : " solo") + '">' + cards + join + "</div></div>";
+      '<div class="section-head center"><h2>' + (tem.length ? "Ils roulent déjà avec RideNCT" : "Aide-nous à améliorer RideNCT") + "</h2><p>" +
+      (tem.length ? "Les retours de motards qui ont déjà essayé RideNCT sur la route." : "Roule avec RideNCT et dis-nous ce qui manque : ce sont les retours des motards qui décident de la suite.") + '</p></div><div class="avis-grid' + (tem.length ? "" : " solo") + '">' + cards + join + "</div></div>";
   }
 
   // Invitation au questionnaire : à l'arrivée puis à 25 s, 2 fois au maximum par visite ; plus jamais après "Répondre". Ajouter ?sondage=1 à l'adresse pour la forcer.

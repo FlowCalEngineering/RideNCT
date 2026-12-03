@@ -134,15 +134,9 @@
     }
     lastTab = (view === 'login' || view === 'signup') ? view : lastTab;
   }
-  var MANAGE = { android: 'https://play.google.com/store/account/subscriptions', ios: 'https://apps.apple.com/account/subscriptions' };
-  function storeBtns(g) {
-    var a = CFG.androidUrl === 'installer.html' ? '' : CFG.androidUrl, i = CFG.iosUrl === 'installer.html' ? '' : CFG.iosUrl, soon = ' <small>· bientôt</small>';
-    if (!a && !i && CFG.payUrl) return '';
-    return '<div class="cp-stores"><a class="btn ' + (g ? 'btn-ghost' : 'btn-primary') + '" href="' + (a || 'contact.html') + '"' + (a ? ' target="_blank" rel="noopener"' : '') + '>S\'abonner sur Android' + (a ? '' : soon) + '</a>'
-      + '<a class="btn btn-ghost" href="' + (i || 'contact.html') + '"' + (i ? ' target="_blank" rel="noopener"' : '') + '>S\'abonner sur iOS' + (i ? '' : soon) + '</a></div>';
-  }
+  function storeBtns() { return ''; }   // pas de store : l'app est une PWA, l'abonnement se prend sur le site
   function manageBox() {
-    return '<p class="cp-manage">Abonnement pris depuis l\'application : gère-le dans ton compte du store, <a href="' + MANAGE.android + '" target="_blank" rel="noopener">Google Play</a> · <a href="' + MANAGE.ios + '" target="_blank" rel="noopener">App Store</a>.<br>Abonnement pris sur le site : utilise le lien de gestion de l\'e-mail de confirmation, ou <a href="contact.html">écris-nous</a> pour résilier.</p>';
+    return '<p class="cp-manage">Abonnement pris sur le site : utilise le lien de gestion de l\'e-mail de confirmation, ou <a href="contact.html">écris-nous</a> pour résilier.</p>';
   }
   function isWebSub() { return sub && sub !== 'error' && /^revenuecat:(rc_billing|stripe)/.test(sub.provider || ''); }
   function cancelBox() {
@@ -164,7 +158,7 @@
       cmsg(OKT, 'ok');
       setTimeout(async function () { await loadSub(); render(); msg(OKT, 'ok'); }, 3500);
     } else {
-      cmsg(last && last.status === 404 ? 'Aucun abonnement pris sur le site n\'a été trouvé. S\'il vient d\'un store, résilie-le depuis ton compte Google Play ou Apple.' : 'Résiliation impossible pour le moment. Réessaie dans un instant ou écris-nous via la page Contact : nous la ferons pour toi.', 'err');
+      cmsg(last && last.status === 404 ? 'Aucun abonnement pris sur le site n\'a été trouvé.' : 'Résiliation impossible pour le moment. Réessaie dans un instant ou écris-nous via la page Contact : nous la ferons pour toi.', 'err');
     }
   }
   function withdrawBox() {

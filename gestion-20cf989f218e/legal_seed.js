@@ -51,7 +51,7 @@ window.LEGAL_SEED = {
    },
    {
     "t": "p",
-    "x": "Une partie des fonctions est gratuite ; la version gratuite de l'Application comprend de la publicité (voir la [politique de confidentialité](app:confidentialite)). La version complète est proposée par abonnement, mensuel ou annuel au choix, aux tarifs indiqués sur la page [Tarifs](https://ridenct.fr/tarifs.html) et dans l'Application. Dans l'Application, l'abonnement est souscrit et payé par l'intermédiaire de Google Play ou de l'App Store. Un essai gratuit peut être proposé ; il est alors indiqué avant la souscription. L'abonnement débloque notamment le radar amis, la carte en mode expert, l'intercom en groupe, le partage d'itinéraire et de musique, le mode rencontre, le garage à plusieurs motos, les cartes hors ligne et les thèmes visuels, et supprime la publicité. L'Éditeur peut faire évoluer le contenu de chaque offre, sans retirer à un abonné en cours de période une fonction pour laquelle il a payé."
+    "x": "Une partie des fonctions est gratuite ; la version gratuite de l'Application comprend de la publicité (voir la [politique de confidentialité](app:confidentialite)). La version complète est proposée par abonnement, mensuel ou annuel au choix, aux tarifs indiqués sur la page [Tarifs](https://ridenct.fr/tarifs.html) et dans l'Application. L'abonnement est souscrit et payé sur le site, depuis ton compte RideNCT (page Mon compte). Un essai gratuit peut être proposé ; il est alors indiqué avant la souscription. L'abonnement débloque notamment le radar amis, la carte en mode expert, l'intercom en groupe, le partage d'itinéraire et de musique, le mode rencontre, le garage à plusieurs motos, les cartes hors ligne et les thèmes visuels, et supprime la publicité. L'Éditeur peut faire évoluer le contenu de chaque offre, sans retirer à un abonné en cours de période une fonction pour laquelle il a payé."
    },
    {
     "t": "p",
@@ -226,11 +226,11 @@ window.LEGAL_SEED = {
    },
    {
     "t": "p",
-    "x": "Paiement immédiat à la souscription puis à chaque échéance (chaque mois ou chaque année selon la formule), par prélèvement automatique. Sur le site, le paiement par carte bancaire est traité par Stripe, via RevenueCat ; dans l'application, il est débité sur ton compte Google Play ou Apple par la boutique correspondante. Le vendeur ne conserve aucun numéro de carte."
+    "x": "Paiement immédiat à la souscription puis à chaque échéance (chaque mois ou chaque année selon la formule), par prélèvement automatique. Le paiement par carte bancaire est traité par Stripe, via RevenueCat. Le vendeur ne conserve aucun numéro de carte."
    },
    {
     "t": "p",
-    "x": "**Essai gratuit.** Lorsqu'un essai gratuit est proposé (par exemple 7 jours), il est indiqué avant la souscription. Aucun montant n'est débité pendant l'essai ; l'abonnement payant démarre ensuite automatiquement au prix de la formule choisie, sauf si tu résilies avant la fin de l'essai. Un seul essai gratuit par compte boutique."
+    "x": "**Essai gratuit.** Lorsqu'un essai gratuit est proposé (par exemple 7 jours), il est indiqué avant la souscription. Aucun montant n'est débité pendant l'essai ; l'abonnement payant démarre ensuite automatiquement au prix de la formule choisie, sauf si tu résilies avant la fin de l'essai. Un seul essai gratuit par compte."
    },
    {
     "t": "h2",
@@ -238,7 +238,7 @@ window.LEGAL_SEED = {
    },
    {
     "t": "p",
-    "x": "L'abonnement est conclu pour un mois ou pour un an selon la formule choisie, et se renouvelle tacitement à chaque échéance jusqu'à résiliation. Tu peux résilier à tout moment, sans frais ni préavis : directement depuis la page [Mon compte](https://ridenct.fr/compte.html) du site (bouton « Résilier votre contrat », lien également présent en bas de chaque page), ou en écrivant via la page [Contact](https://ridenct.fr/contact.html). La résiliation prend effet à la fin de la période déjà payée, pendant laquelle l'accès reste complet. Aucun remboursement au prorata n'est dû pour la période en cours, sauf rétractation (article 6). Pour un abonnement souscrit dans l'application, la résiliation et les remboursements se gèrent aussi depuis ton compte Google Play ou Apple."
+    "x": "L'abonnement est conclu pour un mois ou pour un an selon la formule choisie, et se renouvelle tacitement à chaque échéance jusqu'à résiliation. Tu peux résilier à tout moment, sans frais ni préavis : directement depuis la page [Mon compte](https://ridenct.fr/compte.html) du site (bouton « Résilier votre contrat », lien également présent en bas de chaque page), ou en écrivant via la page [Contact](https://ridenct.fr/contact.html). La résiliation prend effet à la fin de la période déjà payée, pendant laquelle l'accès reste complet. Aucun remboursement au prorata n'est dû pour la période en cours, sauf rétractation (article 6)."
    },
    {
     "t": "h2",
@@ -282,7 +282,7 @@ window.LEGAL_SEED = {
    },
    {
     "t": "p",
-    "x": "L'accès est activé en quelques instants après le paiement. En l'absence d'activation, écris via la page [Contact](https://ridenct.fr/contact.html). Les abonnements pris sur Google Play ou l'App Store relèvent de leurs propres conditions et de leur propre gestion."
+    "x": "L'accès est activé en quelques instants après le paiement. En l'absence d'activation, écris via la page [Contact](https://ridenct.fr/contact.html)."
    },
    {
     "t": "h2",
@@ -600,7 +600,7 @@ window.LEGAL_SEED = {
    },
    {
     "t": "p",
-    "x": "Les abonnements pris sur le site sont gérés par RevenueCat, Inc. (San Francisco, États-Unis) ; le paiement par carte est traité par Stripe Payments Europe, Ltd. (Irlande). **Données :** identifiant de ton compte RideNCT, adresse e-mail, produit souscrit, dates et statut de l'abonnement. Nous ne voyons ni ne conservons ton numéro de carte. **Base légale :** exécution du contrat. Les abonnements pris sur Google Play ou l'App Store sont traités par ces services. Des transferts hors Union européenne peuvent avoir lieu ; ils sont encadrés par les clauses contractuelles types ou le cadre de protection des données UE-États-Unis."
+    "x": "Les abonnements sont gérés par RevenueCat, Inc. (San Francisco, États-Unis) ; le paiement par carte est traité par Stripe Payments Europe, Ltd. (Irlande). **Données :** identifiant de ton compte RideNCT, adresse e-mail, produit souscrit, dates et statut de l'abonnement. Nous ne voyons ni ne conservons ton numéro de carte. **Base légale :** exécution du contrat. Des transferts hors Union européenne peuvent avoir lieu ; ils sont encadrés par les clauses contractuelles types ou le cadre de protection des données UE-États-Unis."
    },
    {
     "t": "h3",
