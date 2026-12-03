@@ -1,7 +1,7 @@
 {
-"v": "23.104",
-"n": 104,
-"notes": "Suivi en direct : bandeau « suivi actif » retiré",
+"v": "23.105",
+"n": 105,
+"notes": "Bouchons, travaux et incidents routiers sur la carte (Bison Futé, Nantes, Rennes)",
 "files": [
 "./",
 "accueil/accueil.css",
@@ -44,6 +44,7 @@
 "carte/map/hors-trace.js",
 "carte/map/map.js",
 "carte/points/points.js",
+"carte/points/trafic.js",
 "carte/recap.js",
 "carte/roadbook/roadbook.js",
 "compteur/compteur.css",
