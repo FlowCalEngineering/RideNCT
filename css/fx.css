@@ -12,6 +12,9 @@
 .fx-ph { position: relative; display: grid; place-items: center; }
 .fx-ph .phone { width: 240px; position: relative; z-index: 1; }
 .fx-ring { position: absolute; width: 380px; height: 380px; border-radius: 50%; border: 1px dashed var(--line); animation: spin 80s linear infinite; }
+.fx-ph.duo { display: flex; justify-content: center; align-items: center; gap: 18px; }
+.fx-ph.duo .fx-ring { left: 50%; top: 50%; translate: -50% -50%; }
+.fx-ph.duo .phone:nth-of-type(2) { margin-top: 56px; }
 .fx-bar, .fx-count, .fx-prog, .fx-glow { display: none; }
 
 /* Mode « écrans » (JavaScript actif) */
@@ -22,6 +25,8 @@ body:not(.planner-page) .fx-js .fx-stage { top: 54px; height: calc(100svh - 54px
 .fx-js .fx-slide.on { visibility: visible; pointer-events: auto; transition-delay: 0s; }
 .fx-js .fx-ph .phone { height: min(60svh, 540px); width: auto; aspect-ratio: 396 / 840; }
 .fx-js .fx-ring { width: min(58svh, 470px); height: min(58svh, 470px); }
+.fx-js .fx-ph.duo .phone { height: min(50svh, 450px); }
+.fx-js .fx-ph.duo .fx-ring { width: min(66svh, 560px); height: min(66svh, 560px); }
 
 .fx-js .fx-text > *, .fx-js .fx-ph { opacity: 0; transition: opacity .35s ease, transform .5s cubic-bezier(.4,0,.2,1); }
 .fx-js .fx-text > * { transform: translateX(80px); }
@@ -60,6 +65,10 @@ body:not(.planner-page) .fx-js .fx-stage { top: 54px; height: calc(100svh - 54px
   .fx-js .fx-ph { height: 100%; align-self: stretch; }
   .fx-js .fx-ph .phone { height: 100%; max-height: 34svh; }
   .fx-js .fx-ring { display: none; }
+  .fx-ph.duo { gap: 10px; }
+  .fx-ph.duo .phone { width: min(44vw, 190px); flex: none; }
+  .fx-ph.duo .phone:nth-of-type(2) { margin-top: 24px; }
+  .fx-js .fx-ph.duo .phone { height: 100%; max-height: 34svh; }
   .fx-js .fx-text { gap: 8px; }
   .fx-js .fx-text h2 { font-size: 1.6rem; }
   .fx-js .fx-text p { font-size: .95rem; }
