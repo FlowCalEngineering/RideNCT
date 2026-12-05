@@ -1,7 +1,7 @@
 {
-"v": "23.108",
-"n": 108,
-"notes": "Détection de chute moins sensible (moins de fausses alertes)",
+"v": "23.109",
+"n": 109,
+"notes": "Navigation : l.heure d.arrivée ne dérive plus après une perte de GPS",
 "files": [
 "./",
 "accueil/accueil.css",
