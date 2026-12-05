@@ -1,7 +1,7 @@
 {
-"v": "23.107",
-"n": 107,
-"notes": "Réglages : bouton « Mises à jour » (recherche et installation depuis l'app)",
+"v": "23.108",
+"n": 108,
+"notes": "Détection de chute moins sensible (moins de fausses alertes)",
 "files": [
 "./",
 "accueil/accueil.css",
