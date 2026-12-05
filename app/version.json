@@ -1,7 +1,7 @@
 {
-"v": "23.109",
-"n": 109,
-"notes": "Navigation : l.heure d.arrivée ne dérive plus après une perte de GPS",
+"v": "23.110",
+"n": 110,
+"notes": "Navigation : l.heure d.arrivée ne gonfle plus à chaque recalcul d.itinéraire",
 "files": [
 "./",
 "accueil/accueil.css",
