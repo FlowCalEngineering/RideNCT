@@ -25,6 +25,32 @@
       tap.classList.add("go");
     }
   }
+  function stage(i, tp, label) {
+    imgs.forEach(function (im, k) {
+      im.classList.toggle("on", k === i);
+      im.classList.toggle("before", k < i);
+    });
+    if (cap) cap.textContent = label || "";
+    var t = (tp || "").split(",");
+    tap.classList.remove("go");
+    if (t.length === 2) {
+      tap.style.left = t[0] + "%"; tap.style.top = t[1] + "%";
+      void tap.offsetWidth;
+      tap.classList.add("go");
+    }
+  }
+  var raw = ph.getAttribute("data-loop");
+  if (raw) {
+    var steps = JSON.parse(raw), n = 0;
+    stage(steps[0][0], steps[0][1], steps[0][2]);
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    setInterval(function () {
+      if (document.hidden) return;
+      n = (n + 1) % steps.length;
+      stage(steps[n][0], steps[n][1], steps[n][2]);
+    }, 3200);
+    return;
+  }
   show(0, secs[0]);
   if (!("IntersectionObserver" in window)) return;
   var io = new IntersectionObserver(function (es) {
