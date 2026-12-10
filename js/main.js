@@ -29,10 +29,14 @@
     '<ul class="more-list">' + more.map(li).join("") + "</ul></li>";
   var userIco = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
 
+  var igIco = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>';
+  var IG = "https://www.instagram.com/ridenct.app";
+
   var header =
     '<header class="site-header"><div class="wrap nav">' +
     '<a class="brand" href="./"><img src="assets/img/icon-192.png" alt="" width="36" height="36">RideNCT</a>' +
     '<ul class="nav-links" id="nav-links">' + nav + moreHtml +
+    '<li><a class="nav-ig" href="' + IG + '" target="_blank" rel="noopener me" aria-label="Instagram RideNCT">' + igIco + "</a></li>" +
     '<li><a class="nav-user" href="compte.html" aria-label="Mon compte"' + (page === "account" ? ' aria-current="page"' : "") + ">" + userIco + "<span>Mon compte</span></a></li>" +
     '<li><a class="btn btn-primary btn-small cta-pulse" href="' + (cfg.launched ? "installer.html" : "contact.html") + '"><span class="dot-live" aria-hidden="true"></span>' + (cfg.launched ? "Installer l'app" : "Accès prioritaire") + ' <span class="arr" aria-hidden="true">→</span></a></li></ul>' +
     '<button class="menu-btn" id="menu-btn" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>' +
@@ -43,7 +47,7 @@
   var footer =
     '<footer class="site-footer"><div class="wrap">' +
     '<div class="foot-cols">' +
-    '<div><a class="brand" href="./"><img src="assets/img/icon-192.png" alt="" width="36" height="36">RideNCT</a><p>L\'application des motards : navigation, intercom, communauté, sécurité et atelier.</p><p><a class="foot-social" href="https://www.instagram.com/ridenct.app" target="_blank" rel="noopener me">Instagram · @ridenct.app</a></p></div>' +
+    '<div><a class="brand" href="./"><img src="assets/img/icon-192.png" alt="" width="36" height="36">RideNCT</a><p>L\'application des motards : navigation, intercom, communauté, sécurité et atelier.</p><p><a class="btn btn-ghost btn-small foot-social" href="' + IG + '" target="_blank" rel="noopener me">' + igIco + ' Instagram · @ridenct.app</a></p></div>' +
     '<div><h4>Découvrir</h4><ul><li><a href="fonctionnalites.html">Fonctionnalités</a></li><li><a href="planificateur.html">Planificateur</a></li><li><a href="tarifs.html">Tarifs</a></li><li><a href="communaute.html">Communauté</a></li><li><a href="securite.html">Sécurité</a></li><li><a href="faq.html">FAQ</a></li></ul></div>' +
     '<div><h4>Informations</h4><ul><li><a href="compte.html">Mon compte</a></li><li><a href="contact.html">Contact</a></li><li><a href="cgu.html">Conditions d\'utilisation</a></li><li><a href="cgv.html">Conditions de vente</a></li><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="compte.html?resilier=1">Résilier votre contrat</a></li><li><a href="confidentialite.html">Confidentialité</a></li></ul></div>' +
     '</div><div class="foot-bottom">© ' + year + " " + owner + ". Tous droits réservés.<span class=\"foot-serial\">FC-RNCT · ATELIER · ÉDITION " + year + "</span></div></div></footer>";
@@ -508,3 +512,11 @@
   }
 })();
 ;(function () { try { var p = location.pathname; if (/\/index\.html$/.test(p) && history.replaceState) history.replaceState(null, "", p.replace(/index\.html$/, "") + location.search + location.hash); } catch (e) { } })();
+
+(function () {
+  var band = document.querySelector(".cta-band .wrap");
+  if (!band || band.querySelector(".cta-ig")) return;
+  var p = document.createElement("p"); p.className = "cta-ig";
+  p.innerHTML = '<a class="btn btn-ghost" href="https://www.instagram.com/ridenct.app" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg> Suis la route sur Instagram</a>';
+  band.appendChild(p);
+})();
