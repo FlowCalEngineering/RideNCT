@@ -18,8 +18,17 @@
 .gd-sec a { color: var(--accent, #f26a27); }
 .gd-ph { position: sticky; top: 96px; width: 280px; justify-self: center; }
 .gd-ph .phone { width: 100%; position: relative; }
-.gd-ph .phone img { position: absolute; inset: 7px; width: calc(100% - 14px); height: calc(100% - 14px); opacity: 0; transition: opacity .45s ease; }
-.gd-ph .phone img.on { opacity: 1; }
+.gd-ph .phone img { position: absolute; inset: 7px; width: calc(100% - 14px); height: calc(100% - 14px); opacity: 0; transform: translateX(14%) scale(.96); transition: transform .6s cubic-bezier(.2,.8,.2,1), opacity .5s ease; pointer-events: none; }
+.gd-ph .phone img.before { transform: translateX(-14%) scale(.96); }
+.gd-ph .phone img.on { opacity: 1; transform: none; }
+.gd-ph .phone { overflow: hidden; }
+.gd-tap { position: absolute; width: 0; height: 0; z-index: 3; pointer-events: none; opacity: 0; }
+.gd-tap::before { content: ""; position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.28); border: 2px solid rgba(255,255,255,.75); box-shadow: 0 2px 10px rgba(0,0,0,.5); }
+.gd-tap::after { content: ""; position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--accent, #ff6a1a); opacity: 0; }
+.gd-tap.go { animation: gdFinger 2.2s ease .55s both; }
+.gd-tap.go::after { animation: gdRipple 2.2s ease .55s both; }
+@keyframes gdFinger { 0% { opacity: 0; transform: translate(22px,40px) scale(1.2); } 22% { opacity: 1; transform: none; } 40% { transform: scale(.78); } 55% { transform: none; } 85% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes gdRipple { 0%,38% { opacity: 0; transform: scale(.6); } 42% { opacity: .95; } 80%,100% { opacity: 0; transform: scale(2.6); } }
 .gd-cap { text-align: center; font-size: .85rem; color: var(--muted); margin-top: 12px; min-height: 2.4em; }
 .gd-inline { display: none; }
 .gd-more { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); }
@@ -32,4 +41,4 @@
   .gd-inline { display: block; width: 190px; margin: 12px auto 18px; }
   .gd-inline.phone { width: 190px; }
 }
-@media (prefers-reduced-motion: reduce) { .gd-ph .phone img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .gd-ph .phone img { transition: none; } .gd-tap { display: none; } }
