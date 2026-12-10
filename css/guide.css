@@ -1,0 +1,35 @@
+/* Pages guides : texte à gauche, téléphone fixe à droite dont l'écran change selon la section */
+.gd-wrap { max-width: 1060px; margin: 0 auto; padding: 40px 0 70px; }
+.gd-head { max-width: 760px; }
+.gd-crumb { font-size: .85rem; color: var(--muted); margin-bottom: 14px; }
+.gd-crumb a { color: var(--muted); text-decoration: underline; }
+.gd-head h1 { font-style: italic; text-transform: uppercase; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.05; margin: 6px 0 14px; }
+.gd-head h1 span { color: var(--accent, #f26a27); }
+.gd-lead { font-size: 1.15rem; color: var(--muted); margin-bottom: 22px; }
+.gd-body { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 56px; align-items: start; margin-top: 10px; }
+.gd-toc { border: 1px solid var(--line); border-left: 3px solid var(--accent, #f26a27); background: #222224; padding: 16px 20px; margin: 0 0 10px; }
+.gd-toc b { display: block; margin-bottom: 8px; }
+.gd-toc a { display: block; color: var(--muted); padding: 3px 0; }
+.gd-toc a:hover { color: var(--text); }
+.gd-sec { padding: 26px 0 8px; scroll-margin-top: 90px; }
+.gd-sec h2 { margin: 0 0 10px; font-size: 1.5rem; }
+.gd-sec p { color: var(--muted); line-height: 1.7; margin-bottom: 14px; }
+.gd-sec ul.ticks { margin: 0 0 14px; }
+.gd-sec a { color: var(--accent, #f26a27); }
+.gd-ph { position: sticky; top: 96px; width: 280px; justify-self: center; }
+.gd-ph .phone { width: 100%; position: relative; }
+.gd-ph .phone img { position: absolute; inset: 7px; width: calc(100% - 14px); height: calc(100% - 14px); opacity: 0; transition: opacity .45s ease; }
+.gd-ph .phone img.on { opacity: 1; }
+.gd-cap { text-align: center; font-size: .85rem; color: var(--muted); margin-top: 12px; min-height: 2.4em; }
+.gd-inline { display: none; }
+.gd-more { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); }
+.gd-more a { display: block; padding: 6px 0; color: var(--accent, #f26a27); }
+.gd-list { display: grid; gap: 16px; margin-top: 20px; max-width: 760px; }
+.gd-list a.card { display: block; }
+@media (max-width: 900px) {
+  .gd-body { grid-template-columns: 1fr; gap: 0; }
+  .gd-ph { display: none; }
+  .gd-inline { display: block; width: 190px; margin: 12px auto 18px; }
+  .gd-inline.phone { width: 190px; }
+}
+@media (prefers-reduced-motion: reduce) { .gd-ph .phone img { transition: none; } }
