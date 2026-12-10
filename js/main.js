@@ -517,6 +517,6 @@
   var band = document.querySelector(".cta-band .wrap");
   if (!band || band.querySelector(".cta-ig")) return;
   var p = document.createElement("p"); p.className = "cta-ig";
-  p.innerHTML = '<a class="btn btn-ghost" href="https://www.instagram.com/ridenct.app" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg> Suis la route sur Instagram</a>';
+  p.innerHTML = '<a class="btn btn-ghost" href="https://www.instagram.com/ridenct.app" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg> Suis-nous sur Instagram</a>';
   band.appendChild(p);
 })();
