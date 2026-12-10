@@ -42,3 +42,8 @@
   .gd-inline.phone { width: 190px; }
 }
 @media (prefers-reduced-motion: reduce) { .gd-ph .phone img { transition: none; } .gd-tap { display: none; } }
+
+.gd-steps .gd-sec { min-height: 60vh; display: flex; flex-direction: column; justify-content: center; opacity: .22; transform: translateY(18px); transition: opacity .5s ease, transform .5s ease; }
+.gd-steps .gd-sec.act { opacity: 1; transform: none; }
+@media (max-width: 900px) { .gd-steps .gd-sec { min-height: 0; opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .gd-steps .gd-sec { opacity: 1; transform: none; transition: none; } }

@@ -11,6 +11,7 @@
   function show(i, sec) {
     if (sec === curSec) return;
     curSec = sec;
+    secs.forEach(function (s) { s.classList.toggle('act', s === sec); });
     imgs.forEach(function (im, k) {
       im.classList.toggle("on", k === i);
       im.classList.toggle("before", k < i);
@@ -52,11 +53,19 @@
     return;
   }
   show(0, secs[0]);
-  if (!("IntersectionObserver" in window)) return;
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) {
-      if (e.isIntersecting) show(+e.target.getAttribute("data-screen"), e.target);
+  var tick = false;
+  function pick() {
+    tick = false;
+    var mid = window.innerHeight * 0.5, best = null, bd = 1e9;
+    secs.forEach(function (s) {
+      var r = s.getBoundingClientRect(), d = Math.abs((r.top + r.bottom) / 2 - mid);
+      if (r.top < mid && r.bottom > mid) d = 0;
+      if (d < bd) { bd = d; best = s; }
     });
-  }, { rootMargin: "-35% 0px -55% 0px" });
-  secs.forEach(function (s) { io.observe(s); });
+    if (best) show(+best.getAttribute("data-screen"), best);
+  }
+  function onScroll() { if (!tick) { tick = true; requestAnimationFrame(pick); } }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  pick();
 })();
