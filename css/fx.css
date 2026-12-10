@@ -81,3 +81,6 @@ body:not(.planner-page) .fx-js .fx-stage { top: 54px; height: calc(100svh - 54px
 }
 @media (max-width: 480px) { .fx-js .fx-slide { bottom: 84px; } .fx-js .fx-text .ticks li:nth-child(n+3) { display: none; } }
 @media (prefers-reduced-motion: reduce) { .fx-js .fx-text > *, .fx-js .fx-ph { transition: opacity .2s !important; transform: none !important; } .fx-ring { animation: none; } }
+
+.fx-guide { display: inline-block; margin-top: 14px; color: var(--accent, #ff6a1a); font-weight: 600; text-decoration: none; }
+.fx-guide:hover { text-decoration: underline; }
