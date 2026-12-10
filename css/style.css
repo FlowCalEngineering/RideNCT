@@ -947,3 +947,6 @@ main { counter-reset: sec; }
 .nav-links a.nav-ig { display: flex; padding: 0; margin: 0; box-sizing: border-box; flex: 0 0 38px; min-height: 38px; color: var(--muted); }
 .nav-ig svg { display: block; width: 18px; height: 18px; }
 .nav-ig:hover { color: var(--text); border-color: var(--teal); }
+.hero-igrow { margin: 14px 0 0; }
+.hero-ig { display: inline-flex; align-items: center; gap: 8px; color: var(--text); font-weight: 600; font-size: .95rem; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; }
+.hero-ig:hover { border-color: var(--accent, #f26a27); color: var(--accent, #f26a27); }
