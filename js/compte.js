@@ -190,6 +190,7 @@
     var u = session.user || {};
     if (!payOn()) return '<p class="cp-manage">L\'abonnement sera bientôt disponible. La version gratuite est disponible dès maintenant.</p>';
     if (!CFG.payUrl || !u.id) return storeBtns();
+    if (!sub || sub === 'error' || sub.status !== 'past_due') return '';
     var url = CFG.payUrl.replace(/\/?$/, '/') + encodeURIComponent(u.id) + (u.email ? '?email=' + encodeURIComponent(u.email) : '');
     return '<div class="cp-pay' + (/[?&]abo=1/.test(location.search) ? ' hi' : '') + '" id="cp-paybox">'
       + '<label class="cp-chk"><input type="checkbox" id="cp-paychk"><span>J\'ai lu les <a href="cgv.html" target="_blank" rel="noopener">conditions de vente</a>. Je demande l\'accès immédiat au service et je peux me rétracter sous 14 jours, directement en ligne depuis Mon compte (bouton « Se rétracter ») : je suis alors remboursé intégralement.</span></label>'
@@ -197,6 +198,27 @@
       + (CFG.payUrlYear ? '<a class="btn btn-ghost" id="cp-pay2" href="' + esc(CFG.payUrlYear.replace(/\/?$/, '/') + encodeURIComponent(u.id) + (u.email ? '?email=' + encodeURIComponent(u.email) : '')) + '" aria-disabled="true">S\'abonner · 24,99 € / an</a>' : '')
       + '<p class="form-msg" id="cp-pmsg" role="status"></p><p class="cp-paynote">Paiement sécurisé par carte, résiliable à tout moment. Nous ne voyons jamais ton numéro de carte.' + (CFG.payTest ? ' <b>Mode test : aucun vrai débit (carte 4242 4242 4242 4242, date et code au choix).</b>' : '') + '</p>'
       + (storeBtns(true) ? '<p class="cp-alt">Ou depuis le store :</p>' + storeBtns(true) : '') + '</div>';
+  }
+  // Page de choix de l'abonnement (même direction artistique que le site) : mensuel ou annuel, puis lien de paiement RevenueCat
+  function payHero() {
+    var u = session.user || {};
+    if (!payOn() || !CFG.payUrl || !u.id) return '';
+    function link(b) { return b.replace(/\/?$/, '/') + encodeURIComponent(u.id) + (u.email ? '?email=' + encodeURIComponent(u.email) : ''); }
+    var m = link(CFG.payUrl), y = CFG.payUrlYear ? link(CFG.payUrlYear) : '';
+    var perks = ['Radar amis : retrouve tes amis sur la carte', 'Intercom privé et groupes plus grands', 'Partage d\'itinéraire et de musique', 'Carte en mode expert et cartes hors ligne', 'Aucune publicité'].map(function (t) { return '<li><b>✓</b> ' + t + '</li>'; }).join('');
+    return '<section class="pw' + (/[?&]abo=1/.test(location.search) ? ' hi' : '') + '" id="cp-paybox" aria-labelledby="pw-t"><div class="pw-in"><div class="pw-txt">'
+      + '<p class="pw-k"><span></span>RideNCT Premium</p>'
+      + '<h2 id="pw-t">Roule <em>sans limite</em>.</h2><p class="pw-s">Passe à la version complète de RideNCT.</p>'
+      + '<ul class="pw-l">' + perks + '</ul>'
+      + '<div class="pw-plans" role="radiogroup" aria-label="Formule">'
+      + '<label class="pw-plan"><input type="radio" name="cp-plan" value="m" data-url="' + esc(m) + '"' + (y ? '' : ' checked') + '><span><i>Mensuel</i><b>2,99 €</b><small>par mois · résiliable à tout moment</small></span></label>'
+      + (y ? '<label class="pw-plan best"><input type="radio" name="cp-plan" value="y" data-url="' + esc(y) + '" checked><span><u>Meilleur prix · −31 %</u><i>Annuel</i><b>24,99 €</b><small>par an · soit 2,08 € / mois</small></span></label>' : '')
+      + '</div>'
+      + '<label class="cp-chk"><input type="checkbox" id="cp-paychk"><span>J\'ai lu les <a href="cgv.html" target="_blank" rel="noopener">conditions de vente</a>. Je demande l\'accès immédiat au service et je peux me rétracter sous 14 jours, directement en ligne depuis Mon compte (bouton « Se rétracter ») : je suis alors remboursé intégralement.</span></label>'
+      + '<a class="btn btn-primary" id="cp-pay" href="' + esc(y || m) + '" aria-disabled="true">Continuer</a>'
+      + '<p class="form-msg" id="cp-pmsg" role="status"></p><p class="cp-paynote">Paiement sécurisé par carte, résiliable à tout moment. Nous ne voyons jamais ton numéro de carte.' + (CFG.payTest ? ' <b>Mode test : aucun vrai débit.</b>' : '') + '</p>'
+      + (storeBtns(true) ? '<p class="cp-alt">Ou depuis le store :</p>' + storeBtns(true) : '')
+      + '</div><div class="pw-art" aria-hidden="true"><i></i><img class="a" src="assets/screens/radar.jpg" alt="" loading="lazy"><img class="b" src="assets/screens/intercom.jpg" alt="" loading="lazy"><div class="pwp"><img src="assets/img/logo-emblem.jpg" alt="" loading="lazy"></div></div></div></section>';
   }
   function statusInfo() {
     if (sub === undefined || sub === 'error') return { cls: 'none', label: 'Indisponible', text: 'Impossible de lire ton abonnement pour le moment. Réessaie plus tard.' };
@@ -219,7 +241,8 @@
     var tiles = [['Planificateur', 'Prépare une route', 'planificateur.html', '<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/>'], ['Fonctionnalités', 'Fais le tour de l\'app', 'fonctionnalites.html', '<path d="M3.4 17A10 10 0 1 1 20.6 17"/><path d="M12 14l3-3"/>'], ['Tarifs', 'Gratuit ou complet', 'tarifs.html', '<path d="M20 12v8H4v-8M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>'], ['Contact', 'Une idée, un souci', 'contact.html', '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>']]
       .map(function (t) { return '<a class="cp-tile" href="' + t[2] + '">' + ic(t[3]) + '<b>' + t[0] + '</b><small>' + t[1] + '</small></a>'; }).join('');
     root.className = 'cp-dash';
-    root.innerHTML =
+    var showHero = !act && !(sub && sub.status === 'past_due');
+    root.innerHTML = (showHero ? payHero() : '') +
       '<div class="cp-dash-grid">'
       + '<aside class="cp-card cp-me">' + '<div class="cp-av">' + ini + '</div>'
       + '<h2>' + (uname ? '@' + esc(uname) : 'Bienvenue') + '</h2><p class="cp-sub">' + esc(u.email || '') + '</p>'
@@ -410,6 +433,9 @@
     render();
     root.addEventListener('change', function (e) {
       if (e.target && e.target.id === 'cp-paychk') { var pm = $('cp-pmsg'); if (pm) pm.textContent = ''; ['cp-pay', 'cp-pay2'].forEach(function (id) { var b = $(id); if (b) b.setAttribute('aria-disabled', e.target.checked ? 'false' : 'true'); }); }
+    });
+    root.addEventListener('change', function (e) {
+      if (e.target && e.target.name === 'cp-plan') { var a = $('cp-pay'); if (a) a.setAttribute('href', e.target.getAttribute('data-url')); }
     });
     root.addEventListener('click', function (e) {
       var b = e.target.closest && e.target.closest('#cp-pay, #cp-pay2');

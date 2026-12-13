@@ -159,3 +159,42 @@ body.cp-in .cp-layout::before { right: -200px; top: 220px; margin-top: 0; }
 .cp-cancel [hidden] { display: none !important; }
 .cp-why { color: var(--muted); font-size: .92rem; line-height: 1.5; margin: 0 0 14px; }
 .cp-why b { color: var(--text); }
+
+/* Page de choix de l'abonnement */
+.pw { position: relative; margin: 0 0 34px; border: 1px solid var(--line); background: var(--bg-2); background-image: radial-gradient(#2c2c2f 1px, transparent 1px); background-size: 14px 14px; overflow: hidden; clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 26px 100%, 0 calc(100% - 26px)); }
+.pw.hi { outline: 2px solid var(--teal); outline-offset: -2px; }
+.pw-in { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 20px; align-items: center; padding: 44px 48px; }
+.pw-k { display: flex; align-items: center; gap: 10px; margin: 0; font-family: var(--mono, ui-monospace, monospace); font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; color: var(--teal); }
+.pw-k span { width: 26px; height: 2px; background: var(--teal); }
+.pw h2 { margin: 12px 0 8px; font-size: clamp(2rem, 4.4vw, 2.9rem); line-height: 1.02; font-style: italic; font-weight: 800; text-transform: uppercase; }
+.pw h2 em { color: var(--teal); font-style: italic; }
+.pw-s { margin: 0 0 16px; color: var(--muted); }
+.pw-l { list-style: none; margin: 0 0 24px; padding: 0; line-height: 1.95; }
+.pw-l b { color: var(--teal); margin-right: 4px; }
+.pw-plans { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 0 0 18px; padding-top: 8px; }
+.pw-plan { position: relative; display: block; cursor: pointer; }
+.pw-plan input { position: absolute; opacity: 0; inset: 0; }
+.pw-plan > span { display: block; height: 100%; box-sizing: border-box; background: var(--bg-2); border: 1px solid var(--line); padding: 16px 18px; transition: border-color .15s, background .15s; }
+.pw-plan.best > span { padding-top: 22px; }
+.pw-plan input:checked + span { border: 2px solid var(--teal); padding: 15px 17px; background: rgba(242, 106, 39, .08); }
+.pw-plan.best input:checked + span { padding-top: 21px; }
+.pw-plan input:focus-visible + span { outline: 3px solid var(--text); outline-offset: 3px; }
+.pw-plan i { display: block; font-style: normal; font-family: var(--mono, ui-monospace, monospace); font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.pw-plan b { display: block; margin: 4px 0; font-size: 1.9rem; font-style: italic; font-weight: 800; }
+.pw-plan small { color: var(--muted); font-size: .82rem; }
+.pw-plan u { position: absolute; top: -11px; right: 10px; text-decoration: none; background: var(--teal); color: #fff; font-size: .68rem; font-weight: 800; font-style: italic; text-transform: uppercase; padding: 4px 12px; clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
+.pw .btn { width: 100%; justify-content: center; margin-top: 4px; }
+.pw .cp-chk { margin-bottom: 4px; }
+.pw-art { position: relative; height: 470px; }
+.pw-art i { position: absolute; left: 50%; top: 50%; width: 420px; height: 420px; margin: -210px; border: 1px dashed var(--line); border-radius: 50%; }
+.pw-art .a, .pw-art .b { position: absolute; top: 70px; height: 340px; border-radius: 20px; border: 4px solid var(--bg-3); }
+.pw-art .a { left: 0; transform: rotate(-9deg); }
+.pw-art .b { right: 0; transform: rotate(9deg); }
+.pw-art .pwp { position: absolute; left: 50%; top: 50%; width: 200px; height: 400px; margin: -200px -100px; border-radius: 30px; border: 5px solid var(--teal); background: #1f1f21; box-shadow: 0 0 60px rgba(242, 106, 39, .22); overflow: hidden; display: flex; align-items: center; }
+.pw-art .pwp img { width: 100%; }
+@media (max-width: 960px) { .pw-in { grid-template-columns: 1fr; padding: 30px 22px; } .pw-art { display: none; } }
+@media (max-width: 480px) { .pw-plans { grid-template-columns: 1fr; } }
+.pw { padding: 0; }
+.pw-plan b { color: var(--text); }
+.pw-plan i, .pw-plan small { display: block; }
+.pw-art .pwp img { position: static; filter: none; width: 100%; height: auto; transform: none; }
