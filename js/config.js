@@ -9,8 +9,10 @@ window.RIDENCT = {
   formEndpoint: "",                      // URL d'un service de formulaire (Formspree, Getform...). Vide = ouvre le mail de l'utilisateur.
   androidUrl: RN_LAUNCH ? "installer.html" : "",                        // lien de l'APK ou de la fiche Play Store, quand il existera
   iosUrl: RN_LAUNCH ? "installer.html" : "",                            // PWA : pas de store
-  payUrlYear: "https://pay.rev.cat/xfscyulbdblmivug/",   // lien d'achat RevenueCat de la formule annuelle (24,99 €/an). Vide = bouton annuel masqué.
+  payUrlYear: "https://pay.rev.cat/cfiqpvtkmqjbfuqt/",   // même lien que le mensuel (offre « default » : Monthly + Yearly) ; la formule est présélectionnée par payPkgYear   // lien d'achat RevenueCat de la formule annuelle (24,99 €/an). Vide = bouton annuel masqué.
   payUrl: "https://pay.rev.cat/cfiqpvtkmqjbfuqt/",   // lien d'achat RevenueCat (web). Vide = abonnement web masqué. Remplacer par le lien de PRODUCTION à la mise en vente.
+  payPkg: "$rc_monthly",   // identifiant du package RevenueCat de la formule mensuelle (présélectionné : saute l'écran de choix)
+  payPkgYear: "$rc_annual",   // idem pour l'annuelle
   payTest: false,                        // true = paiement en mode test (aucun vrai débit). Mettre false avec le lien de production.
   payTesters: ["6b1003bf-f3c0-4c5a-82cc-0bf346ea0ede"],   // comptes pour qui le paiement est ouvert même si payOpen est false (tests). Vider avant la mise en vente.
   payOpen: false,                        // false = abonnement masqué sur le site (avant la sortie). true = boutons « S'abonner » visibles.

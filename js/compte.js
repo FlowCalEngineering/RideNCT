@@ -203,8 +203,8 @@
   function payHero() {
     var u = session.user || {};
     if (!payOn() || !CFG.payUrl || !u.id) return '';
-    function link(b) { return b.replace(/\/?$/, '/') + encodeURIComponent(u.id) + (u.email ? '?email=' + encodeURIComponent(u.email) : ''); }
-    var m = link(CFG.payUrl), y = CFG.payUrlYear ? link(CFG.payUrlYear) : '';
+    function link(b, pkg) { return b.replace(/\/?$/, '/') + encodeURIComponent(u.id) + '?' + (u.email ? 'email=' + encodeURIComponent(u.email) + '&' : '') + (pkg ? 'package_id=' + encodeURIComponent(pkg) + '&hide_back_button=true' : '').replace(/&$/, ''); }
+    var m = link(CFG.payUrl, CFG.payPkg), y = CFG.payUrlYear ? link(CFG.payUrlYear, CFG.payPkgYear) : '';
     var perks = ['Radar amis : retrouve tes amis sur la carte', 'Intercom privé et groupes plus grands', 'Partage d\'itinéraire et de musique', 'Carte en mode expert et cartes hors ligne', 'Aucune publicité'].map(function (t) { return '<li><b>✓</b> ' + t + '</li>'; }).join('');
     return '<section class="pw' + (/[?&]abo=1/.test(location.search) ? ' hi' : '') + '" id="cp-paybox" aria-labelledby="pw-t"><div class="pw-in"><div class="pw-txt">'
       + '<p class="pw-k"><span></span>RideNCT Premium</p>'
