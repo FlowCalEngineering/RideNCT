@@ -14,8 +14,8 @@ window.RIDENCT = {
   payPkg: "$rc_monthly",   // identifiant du package RevenueCat de la formule mensuelle (présélectionné : saute l'écran de choix)
   payPkgYear: "$rc_annual",   // idem pour l'annuelle
   payTest: false,                        // true = paiement en mode test (aucun vrai débit). Mettre false avec le lien de production.
-  payTesters: ["6b1003bf-f3c0-4c5a-82cc-0bf346ea0ede"],   // comptes pour qui le paiement est ouvert même si payOpen est false (tests). Vider avant la mise en vente.
-  payOpen: false,                        // false = abonnement masqué sur le site (avant la sortie). true = boutons « S'abonner » visibles.
+  payTesters: [],   // comptes pour qui le paiement est ouvert même si payOpen est false (tests). Vider avant la mise en vente.
+  payOpen: true,                         // false = abonnement masqué sur le site (avant la sortie). true = boutons « S'abonner » visibles.
   signupOpen: RN_LAUNCH,                      // false = création de compte fermée sur le site (phase sondage). true = ouverte.
   sondageUrl: "sondage.html",
   supabaseUrl: "https://jpawfdgfggtlqxpbrpnd.supabase.co",
