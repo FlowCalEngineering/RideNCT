@@ -5,9 +5,10 @@ var RN_LAUNCH = Date.now() >= Date.parse(RN_LAUNCH_AT);
 window.RIDENCT = {
   launched: RN_LAUNCH,
   launchAt: RN_LAUNCH_AT,
+  playUrl: "https://play.google.com/store/apps/details?id=com.ridenct.android&hl=fr",
   email: "contact@ridenct.fr",          // adresse de contact 
   formEndpoint: "",                      // URL d'un service de formulaire (Formspree, Getform...). Vide = ouvre le mail de l'utilisateur.
-  androidUrl: RN_LAUNCH ? "installer.html" : "",                        // lien de l'APK ou de la fiche Play Store, quand il existera
+  androidUrl: "https://play.google.com/store/apps/details?id=com.ridenct.android&hl=fr",   // fiche Google Play
   iosUrl: RN_LAUNCH ? "installer.html" : "",                            // PWA : pas de store
   payUrlYear: "https://pay.rev.cat/cfiqpvtkmqjbfuqt/",   // même lien que le mensuel (offre « default » : Monthly + Yearly) ; la formule est présélectionnée par payPkgYear   // lien d'achat RevenueCat de la formule annuelle (24,99 €/an). Vide = bouton annuel masqué.
   payUrl: "https://pay.rev.cat/cfiqpvtkmqjbfuqt/",   // lien d'achat RevenueCat (web). Vide = abonnement web masqué. Remplacer par le lien de PRODUCTION à la mise en vente.

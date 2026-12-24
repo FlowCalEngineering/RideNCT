@@ -266,7 +266,7 @@
     document.querySelectorAll("form.wl[data-wl]").forEach(function (f) {
       var par = f.parentNode;
       ["wl-msg", "wl-count", "wl-legal"].forEach(function (c) { var n = par.querySelector("." + c); if (n) n.remove(); });
-      par.querySelectorAll("p").forEach(function (p) { if (/On te prévient|prévenu/i.test(p.textContent)) p.textContent = "La version gratuite est disponible dès maintenant : crée ton compte puis installe l'application depuis ton navigateur."; });
+      par.querySelectorAll("p").forEach(function (p) { if (/On te prévient|prévenu/i.test(p.textContent)) p.textContent = "La version gratuite est disponible dès maintenant : sur Google Play (Android), ou en version web (PWA) sur iPhone et Android. L'App Store arrive. Crée ton compte pour commencer."; });
       var h = par.querySelector("h2"); if (h && /prévenu/i.test(h.textContent)) h.textContent = "Rejoins RideNCT";
       var a = document.createElement("a"); a.className = "btn btn-primary"; a.href = "compte.html"; a.innerHTML = 'Créer mon compte gratuit <span class="arr" aria-hidden="true">→</span>';
       f.parentNode.replaceChild(a, f);
